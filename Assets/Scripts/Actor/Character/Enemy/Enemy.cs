@@ -6,31 +6,43 @@ using SerializeReferenceEditor;
 
 // EnemyManager에게 등록 시켜서 관리하도록 만들기
 
+
+
+
+[RequireComponent(typeof(EnemyController))]
+[RequireComponent(typeof(Movement))]
+[RequireComponent(typeof(EnemyStat))]
+
 public class Enemy : Character
 {
     public event Action<Enemy> OnDeath;
     
     [Header("Components")]
-    [SerializeReference, SR]
-    private IEnemyBehaviorSelector selector;
-
-    public override void Init()
+    EnemyController  controller;
+    EnemyStat stat;
+    Movement movement;
+    
+    public void Init(EnemyStatData data)
     {
         base.Init();
         CacheComponents();
+        stat.Init(data);
         InitializeComponents();
     }
     
     // 컴포넌트 찾기
     protected virtual void CacheComponents()
     {
-        selector = GetComponent<IEnemyBehaviorSelector>();
+        controller = GetComponent<EnemyController>();
+        stat = GetComponent<EnemyStat>();
+        movement = GetComponent<Movement>();
     }
     
     // 컴포넌트 초기화
     protected virtual void InitializeComponents()
     {
-        
+        controller.Init();
+        movement.init();
     }
     
     
@@ -43,9 +55,7 @@ public class Enemy : Character
     public UniTask Behave(Character target, CancellationToken token)
     {
         Debug.Log(gameObject.name + " behave");
-        IEnemyAction action = selector.Select(this, target);
-        action.Execute(this, target, token);
-        
-        return UniTask.CompletedTask;
+        IEnemyAction action = controller.Select(this, target);
+        return action.Execute(this, target, token);
     }
 }

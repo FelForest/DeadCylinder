@@ -28,4 +28,9 @@ public class Health
             OnHealthChanged?.Invoke(_current);
         }
     }
+
+    public Health(int max)
+    {
+        Max = max;
+    }
 }

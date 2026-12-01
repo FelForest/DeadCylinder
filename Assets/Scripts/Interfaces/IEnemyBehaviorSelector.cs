@@ -1,4 +1,4 @@
 public interface IEnemyBehaviorSelector
 {
-    IEnemyAction Select(Character instigator, Character target);
+    IEnemyAction Select(Enemy instigator, Character target);
 }

@@ -11,7 +11,7 @@ public class EnemyManager : IBehavior
     readonly List<Enemy> enemies = new();
     EnemySpawner spawner;
     // 테스트용 Enemy
-    Enemy prefabEnemy;
+    EnemyStatData prefabEnemy;
     
     // 일단 플레이어 가져오기 여기 있는게 맞는거 같긴한데
     private Character Target;
@@ -31,7 +31,7 @@ public class EnemyManager : IBehavior
     }
     
     // 초기 세팅
-    public void Init(Character target, Enemy prefab)
+    public void Init(Character target, EnemyStatData prefab)
     {
         Target = target;
         prefabEnemy = prefab;
@@ -68,7 +68,7 @@ public class EnemyManager : IBehavior
         foreach (Enemy enemy in enemies.ToArray())
         {
             // Target를 player로 해야하는데 일단 여기 하나만 캐싱한다고 하면 괜찮을듯
-            tasks.Add(enemy.Behave(enemy, token));
+            tasks.Add(enemy.Behave(Target, token));
         }
 
         return UniTask.WhenAll(tasks);

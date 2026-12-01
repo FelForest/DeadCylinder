@@ -18,7 +18,7 @@ public class BattleManager : MonoBehaviour
     [SerializeField] EnemySpawner spawner;
     
     // 테스트용 Enemy
-    [SerializeField] Enemy prefabEnemy;
+    [SerializeField] EnemyStatData prefabEnemy;
     
     // EnemyManager 생성
     EnemyManager enemyManager;

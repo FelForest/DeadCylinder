@@ -5,13 +5,10 @@ using UnityEngine;
 
 public class Character : MonoBehaviour
 {
-    private Health health;
-    
     // 초기 세팅용
     public virtual void Init()
     {
-        // 체력
-        health = new Health();
+        
     }
 
     protected virtual void Die()
